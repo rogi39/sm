@@ -693,6 +693,11 @@ img
 		&:hover
 			background-color: $light_blue
 			color: $blue
+	&_blue-noh
+		background-color: $blue
+		color: #fff
+		transition: all .35s ease-out
+
 	&_blue2
 		background-color: $blue2
 		color: #fff
@@ -702,6 +707,8 @@ img
 			color: #fff
 	&_text-blue
 		color: $blue
+	&_text-orange
+		color: $accent
 	&_bg-white
 		background-color: #fff
 		border: 1px solid $light_accent
@@ -1374,6 +1381,10 @@ img
 		+media-breakpoint-up(xl)
 			gap: 30px
 			padding: 30px
+	&__item_gray
+		background-color: #F2F5F9
+		.advantages__icon
+			fill: #5c9fde
 	&__item_border
 		border-top-left-radius: 0
 	&__item_aic
@@ -1400,6 +1411,10 @@ img
 		font-size: 16px
 		color: $text
 		margin-bottom: 7px
+	&__title_fz24
+		font-size: 16px
+		+media-breakpoint-up(sm)
+			font-size: 24px
 
 	/* .advantages__text */
 	&__text
@@ -1996,7 +2011,8 @@ img
 		// background-repeat: no-repeat
 		// background-position: right bottom
 		// background-size: 200px
-		margin-bottom: 8px
+		// margin-bottom: 8px
+		margin-top: 8px
 		padding: 30px 20px
 		border-radius: 0 16px 16px 16px
 		+media-breakpoint-up(sm)
@@ -3703,7 +3719,8 @@ img
 	/* .inner-doc__right */
 	&__right
 		+media-breakpoint-up(lg)
-			flex: 0 0 270px
+			align-content: flex-end
+			flex: 0 0 280px
 
 	/* .inner-doc__callback-text */
 	&__callback-text
@@ -5399,7 +5416,8 @@ img
 		position: absolute
 		// z-index: -1
 		top: calc(50% - 130px)
-		right: -73px
+		// right: -73px
+		right: 0
 		display: none
 		object-fit: cover
 		// height: 100%
@@ -6356,7 +6374,6 @@ img
 		&:hover
 			fill: #81b2e1
 
-
 .arrows-container
 
 	display: flex
@@ -6642,6 +6659,10 @@ img
 		text-decoration: none
 		.alergologia-item__title
 			color: $blue
+	&_nohover
+		&:hover
+			.alergologia-item__title
+				color: #000
 	+media-breakpoint-up(sm)
 		padding: 20px 18px
 	/* .alergologia-item__title */
@@ -6653,6 +6674,8 @@ img
 		transition: color .35s ease-out
 		+media-breakpoint-up(sm)
 			font-size: 20px
+	&__title_black
+		color: #000
 
 	/* .alergologia-item__price */
 	&__price
@@ -7251,20 +7274,119 @@ img
 		margin-top: 60px
 		font-size: 24px
 
+.glass-block
+	display: flex
 
-.hirurgiya-single-hero
+.hirurgiya-single-hero2
 	position: relative
+	z-index: 1
 	overflow: hidden
-	border-radius: 0 32px 32px 32px
+	border-radius: 32px
 	background: linear-gradient(180.93deg, #5C9FDE 0.72%, #91C3F2 25.36%, #A0CDF8 37.2%, #B2DAFF 50.04%, #98C8F5 68.6%, #5C9FDE 95.36%)
+	// background: #5C9FDE
+	margin-bottom: 32px
+	backdrop-filter: blur(52px)
+	box-shadow: 0px 1px 12px rgb(189,189,189)
+	margin: 0
+	width: 100%
+	margin-bottom: 32px
+	+media-breakpoint-up(md)
+		display: flex
+		justify-content: right
+		align-items: center
+	&__wrap
+		backdrop-filter: blur(62px)
+		background: rgba(92,159,222,.2)
+		height: 100%
+		display: flex
+		flex-direction: column
+		justify-content: center
+		border-radius: 32px
+		// border-top-right-radius: 32px
+		// border-bottom-right-radius: 32px
+		padding: 80px 30px 30px 30px
+		margin-bottom: -50px
+		+media-breakpoint-up(md)
+			padding: 80px 30px
+			position: absolute
+			z-index: 2
+			left: 0
+			width: 55%
+			margin-bottom: 0
+			padding: 0
+			padding-right: 30px
+			padding-left: 30px
+		+media-breakpoint-up(lg)
+			padding-left: 80px
 	&__title
 		font-size: 28px
 		color: #fff
 		line-height: 120%
-		margin-bottom: 17px
-		max-width: 400px
+		// max-width: 400px
+		margin-bottom: 16px
 		+media-breakpoint-up(sm)
 			font-size: 52px
+			margin-bottom: 32px
+		+media-breakpoint-up(xl)
+			font-size: 68px
+	&__btn-block
+		display: flex
+		flex-direction: column
+		align-items: flex-start
+		gap: 10px
+		flex-wrap: wrap
+		+media-breakpoint-up(sm)
+			align-items: center
+			flex-direction: row
+			gap: 32px
+	&__img
+		width: 100%
+		+media-breakpoint-up(md)
+			width: auto
+
+.hirurgiya-single-hero
+	position: relative
+	overflow: hidden
+	border-radius: 0 42px 42px 42px
+	background: linear-gradient(180.93deg, #5C9FDE 0.72%, #91C3F2 25.36%, #A0CDF8 37.2%, #B2DAFF 50.04%, #98C8F5 68.6%, #5C9FDE 95.36%)
+	margin-bottom: 32px
+	&_post
+		display: flex
+		align-items: center
+		justify-content: space-between
+		+media-breakpoint-up(lg)
+			background: radial-gradient(65.2% 296.71% at 65.2% 30.75%, #fff 0%, #5c9fde 100%)
+		.hirurgiya-single-hero__img
+			position: relative
+		.hirurgiya-single-hero__title
+			font-size: 28px
+			+media-breakpoint-up(sm)
+				font-size: 44px
+		.hirurgiya-single-hero__wrap
+			max-width: 100%
+			padding: 30px 20px
+			+media-breakpoint-up(lg)
+				max-width: 500px
+				padding: 56px 20px 45px
+			+media-breakpoint-up(xl)
+				max-width: 615px
+				padding: 56px 20px 56px 60px
+
+	&__title
+		font-size: 28px
+		color: #fff
+		line-height: 120%
+		// max-width: 400px
+		margin-bottom: 16px
+		+media-breakpoint-up(sm)
+			font-size: 52px
+			margin-bottom: 32px
+		+media-breakpoint-up(lg)
+			font-size: 68px
+	&__title_mb
+		margin-bottom: 60px
+		+media-breakpoint-up(sm)
+			margin-bottom: 140px
 	&__img
 		position: absolute
 		top: 0
@@ -7332,7 +7454,6 @@ img
 		align-items: center
 		margin-bottom: 12px
 		+media-breakpoint-up(sm)
-			margin-bottom: 24px
 			gap: 24px
 	&__item-top-title
 		color: $blue
@@ -7340,14 +7461,25 @@ img
 		font-size: 20px
 		line-height: 100%
 		margin-bottom: 0
+		display: flex
+		align-items: center
+		gap: 8px
+		&:before
+			content: ''
+			height: 8px
+			width: 8px
+			display: block
+			background-color: $blue
+			border-radius: 50%
 		+media-breakpoint-up(sm)
-			font-size: 32px
+			font-size: 24px
 	&__item-text
 		font-size: 16px
 		line-height: 120%
 		color: #000
 		+media-breakpoint-up(sm)
-			font-size: 24px
+			font-size: 20px
+
 	&__item-icon
 		fill: $blue
 		width: 28px
@@ -7418,7 +7550,6 @@ img
 		+media-breakpoint-up(sm)
 			font-size: 20px
 			line-height: 150%
-	
 
 .hirurgiya-inner-service
 	.inner-service__item
@@ -7428,7 +7559,6 @@ img
 		&:hover
 			background-color: $accent
 			color: #fff
-
 
 .hirurgiya-qa
 	display: flex
@@ -7444,8 +7574,6 @@ img
 			flex: 0 0 calc( 50% - 14px )
 // .review-hirurgiya__text
 // 	-webkit-line-clamp: 5
-
-
 
 .plastic-hirurgiya-services
 	display: flex
@@ -7478,7 +7606,6 @@ img
 		color: #3C5673 !important
 		display: block
 		padding-bottom: 16px !important
-
 
 .before-after__slide-images
 	position: relative
@@ -7571,10 +7698,26 @@ img
 	position: absolute
 	left: 51%
 
+.indictaions-text
+	font-size: 24px
+	// color: #262626
+	margin-bottom: 24px
 
-	
+.indictaions
+	display: grid
+	row-gap: 12px
+	column-gap: 8px
+	grid-template-columns: 1fr
+	+media-breakpoint-up(sm)
+		grid-template-columns: 1fr 1fr
+	/* .indictaions__item */
+	&__item
+		border-radius: 16px
+		background-color: #f2f5f9
+		font-size: 24px
+		color: #3c5673
+		padding: 12px 28px
 
-	
 @keyframes iconFadeLoopSmooth
 	0%
 		opacity: 0

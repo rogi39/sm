@@ -377,49 +377,53 @@ function openAkcii(e) {
 		}, 300);
 	}
 }
-
 (function () {
 	let modal = document.querySelector("#modal-address");
+	if (!modal) return;
+
 	let wsb = widthScrollBar();
 	let items = document.querySelectorAll(".select-address__item");
 	let btn = document.querySelector(".select-address__btn");
-	let closeModal = modal.querySelector(".modal__close");
+	let savedAddressId = getCookie("id_address");
 
-	if (getCookie("id_address")) {
-		document.querySelector(".select-address__item.active").classList.remove("active");
-		document.querySelector(`.select-address__item[data-id-address="${getCookie("id_address")}"]`).classList.add("active");
-		// console.log(getCookie('id_address'));
-	}
-	if (modal) {
-		modal.addEventListener("click", (e) => {
-			if (e.target.closest(".modal__close") || e.target.classList.contains("modal")) {
-				fadeOut(modal, 300);
-				setTimeout(() => {
-					document.body.classList.remove("noscroll");
-					document.querySelector(".header").style.paddingRight = "0px";
-					document.querySelector(".footer").style.paddingRight = "0px";
-					document.querySelector(".main").style.paddingRight = "0px";
-				}, 300);
+	if (savedAddressId) {
+		let targetItem = document.querySelector(`.select-address__item[data-id-address="${savedAddressId}"]`);
+
+		if (targetItem) {
+			let currentActive = document.querySelector(".select-address__item.active");
+			if (currentActive) {
+				currentActive.classList.remove("active");
 			}
-		});
-	}
-	if (!getCookie("id_address")) {
-		// modal.classList.add("open");
-		// document.body.classList.add("noscroll");
-		// document.querySelector(".header").style.paddingRight = wsb + "px";
-		// document.querySelector(".footer").style.paddingRight = wsb + "px";
-		// document.querySelector(".main").style.paddingRight = wsb + "px";
-
+			targetItem.classList.add("active");
+		}
+	} else {
 		setCookie("id_address", 6, {
 			secure: true,
 			"max-age": 2592000,
 		});
 	}
 
+	modal.addEventListener("click", (e) => {
+		if (e.target.closest(".modal__close") || e.target.classList.contains("modal")) {
+			fadeOut(modal, 300);
+			setTimeout(() => {
+				document.body.classList.remove("noscroll");
+				document.querySelector(".header").style.paddingRight = "0px";
+				document.querySelector(".footer").style.paddingRight = "0px";
+				document.querySelector(".main").style.paddingRight = "0px";
+			}, 300);
+		}
+	});
+
 	items.forEach((el) => {
 		el.addEventListener("click", (e) => {
 			let trg = e.currentTarget;
-			document.querySelector(".select-address__item.active").classList.remove("active");
+			let currentActive = document.querySelector(".select-address__item.active");
+
+			if (currentActive) {
+				currentActive.classList.remove("active");
+			}
+
 			if (!trg.classList.contains("active")) {
 				trg.classList.add("active");
 				setCookie("id_address", trg.dataset.idAddress, {
@@ -430,22 +434,27 @@ function openAkcii(e) {
 		});
 	});
 
-	btn.addEventListener("click", (e) => {
-		if (!getCookie("id_address")) {
-			setCookie("id_address", document.querySelector(".select-address__item.active").dataset.idAddress, {
-				secure: true,
-				"max-age": 2592000,
-			});
-		}
-		fadeOut(modal, 300);
-		setTimeout(() => {
-			document.body.classList.remove("noscroll");
-			document.querySelector(".header").style.paddingRight = "0px";
-			document.querySelector(".footer").style.paddingRight = "0px";
-			document.querySelector(".main").style.paddingRight = "0px";
-		}, 300);
-		window.location.reload();
-	});
+	if (btn) {
+		btn.addEventListener("click", () => {
+			let currentActive = document.querySelector(".select-address__item.active");
+			if (!getCookie("id_address") && currentActive) {
+				setCookie("id_address", currentActive.dataset.idAddress, {
+					secure: true,
+					"max-age": 2592000,
+				});
+			}
+
+			fadeOut(modal, 300);
+			setTimeout(() => {
+				document.body.classList.remove("noscroll");
+				document.querySelector(".header").style.paddingRight = "0px";
+				document.querySelector(".footer").style.paddingRight = "0px";
+				document.querySelector(".main").style.paddingRight = "0px";
+			}, 300);
+
+			window.location.reload();
+		});
+	}
 })();
 
 function openModal(e) {

@@ -5228,8 +5228,6 @@ img
 
 		&:last-child
 			border-radius: 0 0 6px 6px
-			// 
-
 		&:hover,
 		&:focus
 			color: $accent
@@ -5241,7 +5239,99 @@ img
 
 	&__input-hidden
 		display: none
+/* .form-select */
+.form-select
+	position: relative
 
+	&__toggle
+		width: 100%
+		display: flex
+		align-items: center
+		justify-content: space-between
+		gap: 10px
+		background: $light_blue
+		border: 1px solid transparent
+		border-radius: 12px
+		padding: 14px 16px
+		font-size: 14px
+		font-family: inherit
+		color: $text
+		text-align: left
+		cursor: pointer
+		transition: border-color .2s ease
+		
+		&:focus-visible
+			outline: none
+			border-color: #a9b6c5
+
+	&__text
+		flex: 1
+		min-width: 0
+		white-space: nowrap
+		overflow: hidden
+		text-overflow: ellipsis
+
+		&_placeholder
+			color: $text
+			font-size: 16px
+			font-weight: 500
+
+	&__arrow
+		flex-shrink: 0
+		transition: transform .2s ease
+
+	&__options
+		position: absolute
+		top: calc(100% + 0px)
+		left: 0
+		right: 0
+		z-index: 30
+		margin: 0
+		padding: 6px
+		list-style: none
+		background: $light_blue
+		border: 1px solid #e4e9f0
+		border-radius: 12px
+		// box-shadow: 0 12px 28px rgba(22, 32, 46, .14)
+		// max-height: 264px
+		overflow-y: auto
+		display: none
+
+		&::-webkit-scrollbar
+			width: 6px
+
+		&::-webkit-scrollbar-thumb
+			background: #d4dbe6
+			border-radius: 3px
+
+	&__option
+		display: block
+		width: 100%
+		padding: 8px 10px
+		border-radius: 8px
+		color: $text
+		text-align: left
+		cursor: pointer
+		transition: background .15s ease
+		border: none
+		background: transparent
+		font-size: 14px
+		font-weight: 500
+		+media-breakpoint-up(sm)
+			font-size: 16px
+			padding: 10px 12px
+		&:hover
+			background: #C6DCF0
+			border-radius: 8px
+		&_selected
+			background: #d6e6f8
+
+	&_open
+		.form-select__arrow
+			transform: rotate(180deg)
+
+		.form-select__options
+			display: block
 .lightpick
 	padding: 20px
 
@@ -5262,7 +5352,7 @@ img
 .modal-form
 	/* .modal-form__input-block */
 	&__input-block
-		margin-bottom: 8px
+		margin-bottom: 12px
 
 	/* .modal-form__input */
 	&__input
@@ -5270,7 +5360,7 @@ img
 		background: $light_blue
 		width: 100%
 		border: none
-		padding: 18px 26px
+		padding: 12px 14px
 		font-size: 14px
 		border: 1px solid transparent
 		&.error
@@ -5279,7 +5369,14 @@ img
 			outline: 0
 		+media-breakpoint-up(sm)
 			font-size: 16px
-
+			padding: 18px 26px
+	&__label
+		font-weight: 600
+		font-size: 16px
+		line-height: 120%
+		margin-bottom: 8px
+		+media-breakpoint-up(sm)
+			font-size: 20px
 	/* .modal-form__btn-row */
 	&__btn-row
 
@@ -6644,7 +6741,11 @@ img
 			font-size: 24px
 		+media-breakpoint-up(lg)
 			font-size: 32px
-
+.service-plastic__btn
+	margin-left: auto
+	margin-top: 28px
+	width: max-content
+	display: flex
 .alergologia-item
 	border-radius: 16px
 	background-color: $light_accent
@@ -7442,6 +7543,27 @@ img
 		flex-wrap: wrap
 		+media-breakpoint-up(sm)
 			gap: 32px
+
+.result
+	&__wrap
+		max-width: 700px !important
+	&__title
+		+media-breakpoint-up(sm)
+			font-size: 40px !important
+	&__list
+		max-width: 428px
+	&__list-item
+		color: #fff
+		font-weight: 600
+		font-size: 18px
+		+media-breakpoint-up(sm)
+			font-size: 24px
+		&::marker
+			color: #fff
+		
+	&__img	
+		right: 120px
+		position: absolute !important
 .reason
 	&__item
 		&:not(:last-child)
@@ -7550,7 +7672,58 @@ img
 		+media-breakpoint-up(sm)
 			font-size: 20px
 			line-height: 150%
-
+.hirurgiya-how
+	&_grid
+		display: flex
+		column-gap: 24px
+		row-gap: 20px
+		flex-wrap: wrap
+	&_grid__item
+		flex: 0 0 100%
+		gap: 24px
+		margin-bottom: 0 !important
+		background: $light_blue
+		+media-breakpoint-up(md)
+			&:nth-child(6n + 1)
+				flex: 0 0 calc( 46% - 12px )
+			&:nth-child(6n + 2)
+				flex: 0 0 calc( 54% - 12px )
+			&:nth-child(6n + 4)
+				flex: 0 0 calc( 54% - 12px )
+			&:nth-child(6n + 5)
+				flex: 0 0 calc( 46% - 12px )
+		&:nth-child(3n)
+			.hirurgiya-how_grid__item-num
+				font-size: 110px
+				line-height: 85%
+				+media-breakpoint-up(md)
+					font-size: 180px
+					line-height: 100%
+		&:nth-child(1)
+			.hirurgiya-how__item-text
+				font-size: 18px
+				+media-breakpoint-up(md)
+					font-size: 20px
+		.hirurgiya-how__item-text
+			font-size: 18px
+			+media-breakpoint-up(md)
+				font-size: 24px
+	&_grid__item-img
+		width: 100%
+		height: 100%
+		object-fit: cover
+		object-position: center
+	&_grid__item-img-wrap
+		padding: 0
+		border-radius: 24px
+		overflow: hidden
+	&_grid__item-num
+		font-size: 110px
+		line-height: 85%
+		color: $blue
+		+media-breakpoint-up(md)
+			font-size: 300px
+			line-height: 100%
 .hirurgiya-inner-service
 	.inner-service__item
 		background-color: $light_accent
@@ -7560,6 +7733,7 @@ img
 			background-color: $accent
 			color: #fff
 
+			
 .hirurgiya-qa
 	display: flex
 	flex-wrap: wrap
@@ -7705,12 +7879,32 @@ img
 
 .indictaions
 	display: grid
-	row-gap: 12px
+	row-gap: 16px
 	column-gap: 8px
 	grid-template-columns: 1fr
 	+media-breakpoint-up(sm)
 		grid-template-columns: 1fr 1fr
 	/* .indictaions__item */
+	&_plastic
+		+media-breakpoint-up(sm)
+				row-gap: 36px
+	&_plastic__item-text
+		font-size: 18px
+		color: #3C5673
+		line-height: 120%
+		+media-breakpoint-up(sm)
+			font-size: 24px
+	&_plastic__item-icon
+		width: 24px
+		height: 24px
+		+media-breakpoint-up(sm)
+			width: 36px
+			height: 36px
+	&_plastic__item
+		display: flex
+		gap: 12px
+		+media-breakpoint-up(sm)
+				gap: 24px
 	&__item
 		border-radius: 16px
 		background-color: #f2f5f9
